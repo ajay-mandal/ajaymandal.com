@@ -40,6 +40,6 @@ export const SKILLS: string[] = [
 
 /** What I'm doing now. Update `updated` (YYYY-MM-DD) whenever the text changes. */
 export const NOW = {
-  text: "Trying out desktop app development, and writing up what I learn along the way.",
-  updated: "2026-11-23",
+  text: "Building DryMDF into a Mac app: offline Markdown editing, PDF export and optional AI help. Writing up what I learn along the way.",
+  updated: "2026-12-26",
 };

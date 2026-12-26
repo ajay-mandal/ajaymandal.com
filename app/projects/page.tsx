@@ -1,11 +1,14 @@
 import Link from "next/link";
-import { PROJECT } from "@/data/Projects";
-import { getRepoStats, repoSlug } from "@/lib/github";
+import { PROJECT, projectSummary } from "@/data/Projects";
+import { getLatestDownload, getMergedContributions, getRepoStats, repoSlug } from "@/lib/github";
+import { formatBlogDate } from "@/lib/blog-shared";
 import JsonLd from "@/components/global/JsonLd";
-import { PERSON_ID, SITE_URL, WEBSITE_ID, absoluteUrl, pageMetadata } from "@/lib/site";
+import { AUTHOR, PERSON_ID, SITE_URL, WEBSITE_ID, absoluteUrl, pageMetadata } from "@/lib/site";
+
+const GITHUB_USER = AUTHOR.sameAs.find((u) => u.includes("github.com"))?.split("/").pop() ?? "";
 
 const PROJECTS_DESCRIPTION =
-  "Apps and open-source projects by Ajay Mandal: full-stack platforms, edge-native services and backend systems built with Next.js, NestJS, Postgres, Redis and Google Cloud.";
+  "Apps and open-source work by Ajay Mandal: DryMDF, an offline Markdown-to-PDF editor for macOS, plus fixes contributed upstream to open-source projects.";
 
 export const metadata = pageMetadata({
   title: "Projects",
@@ -46,14 +49,18 @@ const projectsJsonLd = [
 
 export default async function ProjectsPage() {
   const projects = [...PROJECT].sort((a, b) => Number(b.year) - Number(a.year));
-  const stats = await Promise.all(projects.map((p) => getRepoStats(p.github)));
+  const [stats, downloads, contributions] = await Promise.all([
+    Promise.all(projects.map((p) => getRepoStats(p.github))),
+    Promise.all(projects.map((p) => (p.download ? getLatestDownload(p.github, p.download.extension) : null))),
+    GITHUB_USER ? getMergedContributions(GITHUB_USER) : Promise.resolve([]),
+  ]);
 
   return (
     <>
       <JsonLd data={projectsJsonLd} />
       <h1 className="page-title">Projects</h1>
       <p className="page-lede">
-        Things I&apos;ve built and maintain. Each one is open source on GitHub.
+        Things I&apos;ve built and still work on. Each one is open source on GitHub.
       </p>
 
       <section aria-labelledby="projects-h">
@@ -64,6 +71,12 @@ export default async function ProjectsPage() {
         </div>
         {projects.map((project, i) => {
           const repo = stats[i];
+          const download = downloads[i];
+          const meta = [
+            download && `v${download.version}`,
+            repo && `last push ${formatBlogDate(repo.pushedAt)}`,
+            repo?.language ?? project.stack[0],
+          ].filter(Boolean);
           return (
             <article key={project.slug} className="project-card">
               {project.image && (
@@ -74,28 +87,58 @@ export default async function ProjectsPage() {
               )}
               <h3 className="project-name">
                 <Link href={`/projects/${project.slug}`}>{project.name}</Link>
+                {project.platform && <span className="platform-tag mono">{project.platform}</span>}
               </h3>
-              <p className="project-desc">{project.tagline}</p>
+              <p className="project-desc">{projectSummary(project)}</p>
               <div className="project-foot">
-                <span className="repo-inline">
-                  {repo ? (
-                    <>
-                      <span><b>{repo.stars}</b> stars</span>
-                      <span><b>{repo.forks}</b> forks</span>
-                      {repo.language && <span>{repo.language}</span>}
-                    </>
-                  ) : (
-                    <span className="mono meta">{project.stack.slice(0, 4).join(" · ")}</span>
+                <span className="mono meta">{meta.join(" · ")}</span>
+                <span className="links">
+                  {project.download && (
+                    <a className="download-link" href={download?.assetUrl ?? `${project.github}/releases`}>
+                      ↓ {project.download.label}
+                    </a>
                   )}
+                  <a className="mono repo-link" href={project.github}>
+                    {repoSlug(project.github) ?? "GitHub"} ↗
+                  </a>
                 </span>
-                <a className="mono repo-link" href={project.github}>
-                  {repoSlug(project.github) ?? "GitHub"} ↗
-                </a>
               </div>
             </article>
           );
         })}
       </section>
+
+      {contributions.length > 0 && (
+        <section className="oss" aria-labelledby="oss-h">
+          <div className="rule-label">
+            <h2 id="oss-h">Open source contributions</h2>
+          </div>
+          <p className="page-lede oss-lede">
+            Fixes I&apos;ve sent upstream to tools I use. Merged pull requests, newest first.
+          </p>
+          <ul className="oss-list">
+            {contributions.map((c) => (
+              <li key={c.url} className="oss-row">
+                <span className="post-date">{formatBlogDate(c.mergedAt)}</span>
+                <div>
+                  <h3 className="post-title">
+                    <a href={c.url}>{c.title}</a>
+                  </h3>
+                  <p className="oss-meta">
+                    <span className="mono">{c.repo}</span>
+                    <a href={c.url}>PR #{c.number} · merged ↗</a>
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <p className="oss-all">
+            <a href={`https://github.com/pulls?q=${encodeURIComponent(`is:pr author:${GITHUB_USER} -user:${GITHUB_USER}`)}`}>
+              All my pull requests on GitHub ↗
+            </a>
+          </p>
+        </section>
+      )}
     </>
   );
 }

@@ -4,7 +4,8 @@ import type { Metadata } from "next";
 import { PROJECT, getProjectBySlug, type ProjectProps } from "@/data/Projects";
 import JsonLd from "@/components/global/JsonLd";
 import { formatBlogDate } from "@/lib/blog-shared";
-import { getRepoStats, repoSlug } from "@/lib/github";
+import { formatSize, getLatestDownload, getRepoStats, repoSlug, type ReleaseDownload } from "@/lib/github";
+import type { Shot } from "@/data/Projects";
 import { AUTHOR, PERSON_ID, SITE_URL, absoluteUrl, pageMetadata } from "@/lib/site";
 
 export const dynamicParams = false;
@@ -38,7 +39,7 @@ export async function generateMetadata({
   };
 }
 
-function projectJsonLd(project: ProjectProps) {
+function projectJsonLd(project: ProjectProps, download: ReleaseDownload | null) {
   const url = absoluteUrl(`/projects/${project.slug}`);
   return [
     {
@@ -50,6 +51,20 @@ function projectJsonLd(project: ProjectProps) {
       url,
       codeRepository: project.github,
       ...(project.live ? { targetProduct: { "@type": "WebApplication", name: project.name, url: project.live, applicationCategory: "DeveloperApplication", operatingSystem: "Web" } } : {}),
+      ...(download
+        ? {
+            targetProduct: {
+              "@type": "SoftwareApplication",
+              name: project.name,
+              applicationCategory: "DeveloperApplication",
+              operatingSystem: "macOS",
+              softwareVersion: download.version,
+              downloadUrl: download.assetUrl,
+              fileSize: formatSize(download.sizeBytes),
+              offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+            },
+          }
+        : {}),
       ...(project.image ? { image: absoluteUrl(project.image) } : {}),
       keywords: project.stack.join(", "),
       dateCreated: project.year,
@@ -68,6 +83,18 @@ function projectJsonLd(project: ProjectProps) {
   ];
 }
 
+function Figure({ shot }: { shot: Shot }) {
+  return (
+    <figure className="project-figure">
+      <div className="figure-frame">
+        {/* eslint-disable-next-line @next/next/no-img-element -- static image from /public */}
+        <img src={shot.src} alt={shot.alt} loading="lazy" />
+      </div>
+      {shot.caption && <figcaption>{shot.caption}</figcaption>}
+    </figure>
+  );
+}
+
 export default async function ProjectPage({
   params,
 }: {
@@ -76,30 +103,58 @@ export default async function ProjectPage({
   const { slug } = await params;
   const project = getProjectBySlug(slug);
   if (!project) notFound();
-  const repo = await getRepoStats(project.github);
+  const [repo, download] = await Promise.all([
+    getRepoStats(project.github),
+    project.download ? getLatestDownload(project.github, project.download.extension) : null,
+  ]);
 
-  const stats = repo
-    ? [
-        ["Stars", String(repo.stars)],
-        ["Forks", String(repo.forks)],
-        ["Issues & PRs", String(repo.openIssues)],
-        ["Language", repo.language ?? "–"],
-        ["Last push", formatBlogDate(repo.pushedAt)],
-      ]
-    : [];
+  const facts = [
+    download && ["Version", `v${download.version}`],
+    download && ["Released", formatBlogDate(download.publishedAt)],
+    repo && ["Last push", formatBlogDate(repo.pushedAt)],
+    repo?.language && ["Language", repo.language],
+    repo?.license && ["License", repo.license],
+  ].filter(Boolean) as [string, string][];
+
+  const eyebrow = [project.platform, "open source", repo?.license].filter(Boolean).join(" · ");
 
   return (
     <article>
-      <JsonLd data={projectJsonLd(project)} />
+      <JsonLd data={projectJsonLd(project, download)} />
       <Link href="/projects" className="back-link">
         ← projects
       </Link>
 
-      <h1 className="page-title" style={{ marginBottom: 24 }}>{project.name}</h1>
+      {eyebrow && <p className="section-label project-eyebrow">{eyebrow}</p>}
+      <h1 className="page-title">{project.name}</h1>
+      <p className="page-lede project-lede">{project.tagline}</p>
 
-      {stats.length > 0 && (
+      {project.download && (
+        <div className="download-card">
+          <div className="download-actions">
+            <a className="button-primary" href={download?.assetUrl ?? `${project.github}/releases`}>
+              ↓ {project.download.label}
+            </a>
+            {download && <a href={download.notesUrl}>Release notes ↗</a>}
+            <a href={project.github}>Source ↗</a>
+          </div>
+          <p className="mono meta download-meta">
+            {[
+              download && `v${download.version}`,
+              project.download.requirements,
+              download && formatSize(download.sizeBytes),
+              download?.prerelease && "pre-release",
+            ]
+              .filter(Boolean)
+              .join(" · ")}
+          </p>
+          {project.download.note && <p className="download-note">{project.download.note}</p>}
+        </div>
+      )}
+
+      {facts.length > 0 && (
         <dl className="repo-stats">
-          {stats.map(([label, value]) => (
+          {facts.map(([label, value]) => (
             <div key={label}>
               <dt>{label}</dt>
               <dd>{value}</dd>
@@ -108,47 +163,61 @@ export default async function ProjectPage({
         </dl>
       )}
 
-      <p className="repo-links">
-        <a className="mono" href={project.github}>
-          {repoSlug(project.github) ?? "GitHub"} ↗
-        </a>
-        {project.live && <a href={project.live}>{project.live.replace(/^https?:\/\//, "").replace(/\/$/, "")} ↗</a>}
-        {project.blogLink && <Link href={project.blogLink}>read the write-up →</Link>}
-      </p>
+      {!project.download && (
+        <p className="repo-links">
+          <a className="mono" href={project.github}>
+            {repoSlug(project.github) ?? "GitHub"} ↗
+          </a>
+          {project.live && <a href={project.live}>{project.live.replace(/^https?:\/\//, "").replace(/\/$/, "")} ↗</a>}
+          {project.blogLink && <Link href={project.blogLink}>read the write-up →</Link>}
+        </p>
+      )}
 
       {project.image && (
-        <div className="figure-frame" style={{ margin: "36px 0" }}>
-          {/* eslint-disable-next-line @next/next/no-img-element -- static image from /public */}
-          <img src={project.image} alt={`${project.name} home page`} />
+        <div style={{ marginTop: 36 }}>
+          <Figure shot={{ src: project.image, alt: project.imageAlt ?? `${project.name} screenshot`, caption: project.imageCaption }} />
         </div>
       )}
 
-      <div className="prose" style={{ marginTop: project.image ? 0 : 36 }}>
-        <p>{project.tagline}</p>
-        {project.overview?.map((paragraph) => (
-          <p key={paragraph.slice(0, 32)}>{paragraph}</p>
-        ))}
-        {project.features && project.features.length > 0 && (
-          <>
-            <h2 style={{ marginTop: 36 }}>Features</h2>
-            <ul>
-              {project.features.map((feature) => (
-                <li key={feature}>{feature}</li>
-              ))}
-            </ul>
-          </>
-        )}
-      </div>
+      {project.overview && project.overview.length > 0 && (
+        <div className="prose">
+          {project.overview.map((paragraph) => (
+            <p key={paragraph.slice(0, 32)}>{paragraph}</p>
+          ))}
+        </div>
+      )}
 
-      {project.gallery?.map((shot) => (
-        <figure key={shot.src} className="figure-frame" style={{ margin: "8px 0 36px" }}>
-          {/* eslint-disable-next-line @next/next/no-img-element -- static image from /public */}
-          <img src={shot.src} alt={shot.alt} loading="lazy" />
-        </figure>
+      {project.gallery?.map((shot) => <Figure key={shot.src} shot={shot} />)}
+
+      {project.features && project.features.length > 0 && (
+        <section className="section project-section" aria-labelledby="features-h">
+          <h2 id="features-h" className="section-label">
+            What it does
+          </h2>
+          <ul className="prose project-list">
+            {project.features.map((feature) => (
+              <li key={feature}>{feature}</li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {project.sections?.map((section, i) => (
+        <section key={section.title} className="section project-section" aria-labelledby={`section-${i}-h`}>
+          <h2 id={`section-${i}-h`} className="section-label">
+            {section.title}
+          </h2>
+          <div className="prose">
+            {section.paragraphs?.map((paragraph) => (
+              <p key={paragraph.slice(0, 32)}>{paragraph}</p>
+            ))}
+          </div>
+          {section.gallery?.map((shot) => <Figure key={shot.src} shot={shot} />)}
+        </section>
       ))}
 
       {project.metrics && project.metrics.length > 0 && (
-        <section className="section" style={{ marginTop: 12 }} aria-labelledby="highlights-h">
+        <section className="section" aria-labelledby="highlights-h">
           <h2 id="highlights-h" className="section-label">
             Highlights
           </h2>
@@ -162,10 +231,9 @@ export default async function ProjectPage({
         </section>
       )}
 
-      <section aria-labelledby="stack-h">
+      <section className="section" aria-labelledby="stack-h">
         <h2 id="stack-h" className="section-label">
-          Stack · {project.category.toLowerCase()} · {project.year}
-          {repo?.license ? ` · ${repo.license} license` : ""}
+          Stack
         </h2>
         <ul className="chips">
           {project.stack.map((item) => (
