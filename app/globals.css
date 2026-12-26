@@ -480,8 +480,13 @@ p {
   margin-bottom: 10px;
 }
 .project-lede {
+  max-width: none;
   margin-bottom: 28px;
   font-size: 19px;
+}
+/* Project page text fills the column (Tailwind typography caps .prose at 65ch). */
+.project-text {
+  max-width: none;
 }
 .download-card {
   margin: 0 0 28px;

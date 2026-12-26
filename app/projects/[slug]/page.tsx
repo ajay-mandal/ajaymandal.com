@@ -180,7 +180,7 @@ export default async function ProjectPage({
       )}
 
       {project.overview && project.overview.length > 0 && (
-        <div className="prose">
+        <div className="prose project-text">
           {project.overview.map((paragraph) => (
             <p key={paragraph.slice(0, 32)}>{paragraph}</p>
           ))}
@@ -194,7 +194,7 @@ export default async function ProjectPage({
           <h2 id="features-h" className="section-label">
             What it does
           </h2>
-          <ul className="prose project-list">
+          <ul className="prose project-text project-list">
             {project.features.map((feature) => (
               <li key={feature}>{feature}</li>
             ))}
@@ -207,7 +207,7 @@ export default async function ProjectPage({
           <h2 id={`section-${i}-h`} className="section-label">
             {section.title}
           </h2>
-          <div className="prose">
+          <div className="prose project-text">
             {section.paragraphs?.map((paragraph) => (
               <p key={paragraph.slice(0, 32)}>{paragraph}</p>
             ))}
