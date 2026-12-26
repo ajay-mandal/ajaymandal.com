@@ -70,9 +70,10 @@ export default function AboutPage() {
         <div className="block">
           <h3>I build the tools I want to use</h3>
           <p>
-            <Link href="/projects/drymdf">DryMDF</Link>, a Markdown-to-PDF platform with live preview
-            and Mermaid diagrams, is the latest. Right now I&apos;m trying desktop app development.
-            Everything is on <a href="https://github.com/ajay-mandal">GitHub</a>.
+            <Link href="/projects/drymdf">DryMDF</Link>, an offline Markdown editor for the Mac with a
+            live PDF preview and Mermaid diagrams, is the latest. It started as a web app and is now a
+            desktop app you can download. Everything is on{" "}
+            <a href="https://github.com/ajay-mandal">GitHub</a>.
           </p>
         </div>
 
