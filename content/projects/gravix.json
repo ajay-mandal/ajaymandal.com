@@ -1,0 +1,23 @@
+{
+  "name": "Gravix",
+  "slug": "gravix",
+  "platform": "Cross Platform",
+  "tagline": "Consistent download manager",
+  "overview": [],
+  "github": "https://github.com/ajay-mandal/Gravix",
+  "gallery": [],
+  "features": [],
+  "sections": [],
+  "download": {
+    "discriminant": false
+  },
+  "category": "DESKTOP APP",
+  "year": "2027",
+  "stack": [
+    "Tauri",
+    "Rust",
+    "yt-dl",
+    "React.js"
+  ],
+  "metrics": []
+}
