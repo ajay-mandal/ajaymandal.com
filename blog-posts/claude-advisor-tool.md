@@ -4,6 +4,7 @@ slug: claude-advisor-tool
 pubDatetime: 2026-11-17T10:00:00.000Z
 draft: false
 category: findings
+series: "Claude"
 tags:
   - claude-code
   - claude

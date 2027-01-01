@@ -1,0 +1,52 @@
+{
+  "name": "Gravix",
+  "slug": "gravix",
+  "platform": "macOS app · in progress",
+  "tagline": "A fast download manager for the Mac, written in Rust. It splits each file over several connections, writes them straight into one file, and picks up where it stopped after a pause, a dropped network or a crash.",
+  "overview": [
+    "Gravix is a Rust rewrite of Xtreme Download Manager (XDM), built as a Tauri app. The download engine and the app's backend are done and tested. The desktop interface is what I'm building next, so for now the engine runs through a small gravix command-line tool. Nothing is released yet."
+  ],
+  "github": "https://github.com/ajay-mandal/Gravix",
+  "image": "/images/projects/gravix-cli.jpg",
+  "imageAlt": "Terminal running the gravix command-line tool: it reads a 100 MB file's size and type, then downloads it at 3.5 MB/s over 4 connections",
+  "imageCaption": "The engine through the gravix command-line tool, while the desktop interface is being built.",
+  "gallery": [],
+  "features": [
+    "Splits a file over up to 8 connections (32 if you raise it) and writes them straight into one file, with no joining step at the end",
+    "Pauses and resumes through network drops, app restarts and crashes, from a progress journal in SQLite",
+    "Video pages such as YouTube through yt-dlp, with ffmpeg merging video and audio",
+    "A speed limit for all downloads and one per download, both changeable while they run",
+    "Manual proxy (HTTP, HTTPS, SOCKS5), site logins saved in the Keychain, and categories with their own folders"
+  ],
+  "sections": [
+    {
+      "title": "What's next",
+      "paragraphs": [
+        "Over the next few months: the desktop interface, a browser extension that hands downloads to Gravix, start at login and keeping the Mac awake while downloading, and a signed app with yt-dlp, ffmpeg and Deno bundled. Windows comes after that."
+      ],
+      "gallery": []
+    },
+    {
+      "title": "How it's built",
+      "paragraphs": [
+        "All the logic lives in a Rust crate with no Tauri dependency, so the command-line tool and the app share the same code. The segmented engine is ported from XDM's Java source, and each ported file names the XDM files it comes from. Tests never touch real websites: they run against a local test server and a fake yt-dlp, and changed code is checked with coverage and mutation testing."
+      ],
+      "gallery": []
+    }
+  ],
+  "download": {
+    "discriminant": false
+  },
+  "category": "DESKTOP APP",
+  "year": "2027",
+  "stack": [
+    "Rust",
+    "Tauri 2",
+    "Tokio",
+    "reqwest",
+    "SQLite",
+    "yt-dlp",
+    "TypeScript"
+  ],
+  "metrics": []
+}

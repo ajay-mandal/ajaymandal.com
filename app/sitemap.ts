@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getAllPosts } from "@/lib/blog";
+import { getAllPosts, getAllSeries } from "@/lib/blog";
 import { getProjects } from "@/data/Projects";
 import { absoluteUrl } from "@/lib/site";
 
@@ -28,5 +28,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...(post.cover_image ? { images: [absoluteUrl(post.cover_image)] } : {}),
   }));
 
-  return [...staticRoutes, ...projectRoutes, ...postRoutes];
+  const seriesRoutes: MetadataRoute.Sitemap = (await getAllSeries()).map((series) => ({
+    url: absoluteUrl(`/series/${series.slug}`),
+    lastModified: series.posts.at(-1)?.published_at,
+    changeFrequency: "monthly",
+    priority: 0.6,
+  }));
+
+  return [...staticRoutes, ...projectRoutes, ...postRoutes, ...seriesRoutes];
 }

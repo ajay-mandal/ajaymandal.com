@@ -5,6 +5,7 @@ pubDatetime: 2026-03-10T10:00:00.000Z
 modDatetime: 2026-03-10T14:15:55.965Z
 draft: false
 category: findings
+series: "Claude"
 tags:
   - claude
   - ai

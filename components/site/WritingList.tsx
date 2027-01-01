@@ -12,6 +12,7 @@ export type WritingItem = {
   minutes: number;
   tags: string[];
   thumbnail?: string;
+  series?: { name: string; slug: string; part: number };
 };
 
 /**
@@ -68,6 +69,14 @@ export default function WritingList({ posts, tags }: { posts: WritingItem[]; tag
                 <span className="post-info">
                   {post.minutes} min read
                   {post.tags[0] ? ` · ${post.tags[0]}` : ""}
+                  {post.series && (
+                    <>
+                      {" · "}
+                      <Link href={`/series/${post.series.slug}`}>
+                        {post.series.name}, part {post.series.part}
+                      </Link>
+                    </>
+                  )}
                 </span>
               </div>
               {post.thumbnail ? (

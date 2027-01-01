@@ -127,6 +127,13 @@ export default async function ProjectPage({
 
       {eyebrow && <p className="section-label project-eyebrow">{eyebrow}</p>}
       <h1 className="page-title">{project.name}</h1>
+
+      {project.image && (
+        <div style={{ marginTop: 24 }}>
+          <Figure shot={{ src: project.image, alt: project.imageAlt ?? `${project.name} screenshot`, caption: project.imageCaption }} />
+        </div>
+      )}
+
       <p className="page-lede project-lede">{project.tagline}</p>
 
       {project.download && (
@@ -173,14 +180,8 @@ export default async function ProjectPage({
         </p>
       )}
 
-      {project.image && (
-        <div style={{ marginTop: 36 }}>
-          <Figure shot={{ src: project.image, alt: project.imageAlt ?? `${project.name} screenshot`, caption: project.imageCaption }} />
-        </div>
-      )}
-
       {project.overview && project.overview.length > 0 && (
-        <div className="prose project-text">
+        <div className="prose project-text" style={{ marginTop: 28 }}>
           {project.overview.map((paragraph) => (
             <p key={paragraph.slice(0, 32)}>{paragraph}</p>
           ))}

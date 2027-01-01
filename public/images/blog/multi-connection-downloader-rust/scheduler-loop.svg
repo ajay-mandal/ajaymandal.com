@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 580" width="900" height="580" role="img" aria-labelledby="t d">
+  <title id="t">The scheduler loop of one download</title>
+  <desc id="d">If every segment is finished, the download is done. Otherwise plan() retries failed segments whose backoff has passed, then splits the largest remainder. A worker starts for each planned segment, and the scheduler waits for the next event: a worker ending, a 250 millisecond tick that sends progress and checkpoints every 2 seconds, or a pause or cancel that saves a final checkpoint and stops. After a worker ends or a tick, the loop starts again.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6A6170"/></marker>
+    <marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6A3D7C"/></marker>
+    <style>
+      .box{fill:#F2EDF3;stroke:#DDD3E1;stroke-width:1.5}
+      .acc{fill:#FFFFFF;stroke:#6A3D7C;stroke-width:1.75}
+      .end{fill:#FFFFFF;stroke:#B9ACBF;stroke-width:1.5}
+      .t{font:600 16px Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;fill:#1E1822}
+      .tm{font:600 15px 'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#1E1822}
+      .s{font:13px Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;fill:#6A6170}
+      .sm{font:12.5px 'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#6A6170}
+      .ln{stroke:#8A8090;stroke-width:1.75;fill:none}
+      .lp{stroke:#6A3D7C;stroke-width:1.75;fill:none;stroke-dasharray:6 5}
+      .lb{font:500 13px Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;fill:#6A6170}
+      .lbp{font:600 13px Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;fill:#6A3D7C}
+      .hd{font:600 11.5px 'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#6A6170;letter-spacing:1.5px}
+      .nt{font:14px Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;fill:#5E5563}
+      .disk{fill:#6A3D7C}.wip{fill:#D3BCDD}.free{fill:#F2EDF3}
+      .bar{fill:none;stroke:#B9ACBF;stroke-width:1.5}
+      .cut{stroke:#FFFFFF;stroke-width:3}
+    </style>
+  </defs>
+  <rect width="900" height="580" fill="#FFFFFF"/>
+
+  <rect class="box" x="300" y="30" width="300" height="56" rx="10"/>
+  <text class="t" x="450" y="64" text-anchor="middle">Every segment finished?</text>
+  <path class="ln" d="M600 58H686" marker-end="url(#a)"/>
+  <text class="lb" x="643" y="50" text-anchor="middle">yes</text>
+  <rect class="end" x="690" y="30" width="170" height="56" rx="10"/>
+  <text class="t" x="775" y="55" text-anchor="middle">Done</text>
+  <text class="s" x="775" y="75" text-anchor="middle">sync, then rename</text>
+
+  <path class="ln" d="M450 86V126" marker-end="url(#a)"/>
+  <text class="lb" x="460" y="111">no</text>
+  <rect class="box" x="300" y="130" width="300" height="66" rx="10"/>
+  <text class="tm" x="450" y="158" text-anchor="middle">plan()</text>
+  <text class="s" x="450" y="180" text-anchor="middle">retry due segments, then split the largest</text>
+
+  <path class="ln" d="M450 196V232" marker-end="url(#a)"/>
+  <rect class="box" x="300" y="236" width="300" height="66" rx="10"/>
+  <text class="t" x="450" y="264" text-anchor="middle">Start workers</text>
+  <text class="s" x="450" y="286" text-anchor="middle">one tokio task per planned segment</text>
+
+  <path class="ln" d="M450 302V338" marker-end="url(#a)"/>
+  <rect class="acc" x="300" y="342" width="300" height="66" rx="10"/>
+  <text class="t" x="450" y="370" text-anchor="middle">Wait for the next event</text>
+  <text class="sm" x="450" y="392" text-anchor="middle">tokio::select!</text>
+
+  <path class="ln" d="M360 408L185 454" marker-end="url(#a)"/>
+  <path class="ln" d="M450 408V454" marker-end="url(#a)"/>
+  <path class="ln" d="M540 408L715 454" marker-end="url(#a)"/>
+
+  <rect class="box" x="40" y="458" width="250" height="80" rx="10"/>
+  <text class="t" x="165" y="484" text-anchor="middle">A worker ended</text>
+  <text class="s" x="165" y="505" text-anchor="middle">finished: free the slot</text>
+  <text class="s" x="165" y="524" text-anchor="middle">failed: back off, maybe lower the cap</text>
+
+  <rect class="box" x="325" y="458" width="250" height="80" rx="10"/>
+  <text class="t" x="450" y="484" text-anchor="middle">250 ms tick</text>
+  <text class="s" x="450" y="505" text-anchor="middle">send progress</text>
+  <text class="s" x="450" y="524" text-anchor="middle">every 2 s: checkpoint</text>
+
+  <rect class="end" x="610" y="458" width="250" height="80" rx="10"/>
+  <text class="t" x="735" y="484" text-anchor="middle">Pause or cancel</text>
+  <text class="s" x="735" y="505" text-anchor="middle">wait for every write,</text>
+  <text class="s" x="735" y="524" text-anchor="middle">final checkpoint, stop</text>
+
+  <path class="lp" d="M40 498H18V58H296" marker-end="url(#p)"/>
+  <path class="lp" d="M450 538V562H18V498"/>
+  <text class="lbp" x="40" y="300" transform="rotate(-90 40 300)" text-anchor="middle">back to the top</text>
+</svg>
