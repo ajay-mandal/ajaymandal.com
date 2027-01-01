@@ -1,3 +1,4 @@
+import life from "@/content/life.json";
 import { JOBS, type JobProps } from "@/data/job";
 import { EDUCATIONS } from "@/data/education";
 import { PUBLICATIONS } from "@/data/publications";
@@ -6,8 +7,7 @@ import { AUTHOR, PERSON_ID, WEBSITE_ID, absoluteUrl, pageMetadata, personJsonLd 
 
 export const metadata = pageMetadata({
   title: "Life so far",
-  description:
-    "Ajay Mandal's path so far: backend and full-stack work, a computer science degree from Jain University, and an IEEE-published paper on serverless IoT tracking.",
+  description: life.description,
   path: "/life",
   ogSubtitle: "Work, education & publications",
 });
@@ -51,7 +51,7 @@ const lifeJsonLd = [
     url: pub.link,
     ...(pub.doi ? { sameAs: `https://doi.org/${pub.doi}` } : {}),
     description: [pub.summary, pub.venue && `Presented at ${pub.venue}.`].filter(Boolean).join(" ") || pub.description,
-    author: (pub.authors ?? [AUTHOR.name]).map((name) =>
+    author: (pub.authors?.length ? pub.authors : [AUTHOR.name]).map((name) =>
       name.startsWith(AUTHOR.name.split(" ")[0])
         ? { "@type": "Person", "@id": PERSON_ID, name }
         : { "@type": "Person", name },
@@ -64,7 +64,7 @@ export default function LifePage() {
     <>
       <JsonLd data={lifeJsonLd} />
       <h1 className="page-title">Life so far</h1>
-      <p className="page-lede">From a school in Janakpur to backend systems for AI products. Newest first.</p>
+      <p className="page-lede">{life.lede}</p>
 
       <section className="section" aria-labelledby="work-h">
         <div className="rule-label" style={{ marginBottom: 28 }}>
@@ -74,7 +74,7 @@ export default function LifePage() {
           {JOBS.map((job) => {
             const current = !job.endDate;
             return (
-              <li key={job.id}>
+              <li key={`${job.name}-${job.startDate}`}>
                 <span className={`tl-date${current ? " now" : ""}`}>{jobRange(job)}</span>
                 <div className={`tl-body${current ? " now" : ""}`}>
                   <h3>{job.jobTitle}</h3>
@@ -82,7 +82,7 @@ export default function LifePage() {
                     {job.url ? <a href={job.url}>{job.name}</a> : job.name}
                   </span>
                   <p>{job.summary ?? job.description}</p>
-                  {job.stack && <span className="tl-stack">{job.stack.join(" · ")}</span>}
+                  {job.stack && job.stack.length > 0 && <span className="tl-stack">{job.stack.join(" · ")}</span>}
                 </div>
               </li>
             );
@@ -96,7 +96,7 @@ export default function LifePage() {
         </div>
         <ol className="timeline">
           {EDUCATIONS.map((edu) => (
-            <li key={edu.id}>
+            <li key={edu.name}>
               <span className="tl-date">
                 {year(edu.startDate)} – {year(edu.endDate)}
               </span>
@@ -126,7 +126,7 @@ export default function LifePage() {
               <h3>
                 <a href={pub.link}>{pub.name}</a>
               </h3>
-              {pub.authors && (
+              {pub.authors && pub.authors.length > 0 && (
                 <p className="pub-authors">
                   {pub.authors.map((name, i) => (
                     <span key={name}>

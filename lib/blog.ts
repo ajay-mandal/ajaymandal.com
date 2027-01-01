@@ -41,6 +41,8 @@ async function loadPosts(): Promise<BlogPost[]> {
 
 /** All published posts, newest first */
 export async function getAllPosts(): Promise<BlogPost[]> {
+  // In development, read the files again so edits show on refresh.
+  if (process.env.NODE_ENV === "development") return loadPosts();
   postsPromise ??= loadPosts();
   return postsPromise;
 }

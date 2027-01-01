@@ -1,5 +1,5 @@
 import type { BlogPost } from "./blog-shared";
-import { PROJECT, projectSummary } from "@/data/Projects";
+import { getProjects, projectSummary } from "@/data/Projects";
 import { AUTHOR, SITE_DESCRIPTION, SITE_NAME, SITE_URL, absoluteUrl, absolutizeHtml } from "./site";
 
 /**
@@ -71,7 +71,7 @@ export function llmsIndex(posts: BlogPost[]): string {
     "",
     "## Projects",
     "",
-    ...PROJECT.map(
+    ...getProjects().map(
       (p) => `- [${p.name}](${absoluteUrl(`/projects/${p.slug}`)}): ${projectSummary(p)} Source: ${p.github}`,
     ),
     "",

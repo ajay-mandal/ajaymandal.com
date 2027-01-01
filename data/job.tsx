@@ -1,39 +1,18 @@
+import life from "@/content/life.json";
+
 export type JobProps = {
-    id: string;
     name: string;
     url?: string;
     jobTitle: string;
     startDate: string;
-    endDate: string;
-    description: string;
+    /** Left out for the current job. */
+    endDate?: string;
+    /** Shown only when there is no summary. */
+    description?: string;
     /** One or two sentences for the life-so-far timeline. */
     summary?: string;
     stack?: string[];
 };
 
 
-export const JOBS: JobProps[] = [
-    {
-        id: "juteq",
-        name: "JUTEQ Inc",
-        url: "https://juteq.ca/",
-        jobTitle: "Backend Engineer",
-        startDate: "2025-06",
-        endDate: "",
-        summary: "Multi-agent orchestration and RAG pipelines. Scalable NestJS and Prisma microservices, email, SMS and CRM integrations on event-driven patterns, Redis caching, and BullMQ job queues for background workflows.",
-        stack: ["NestJS", "Prisma", "Redis", "BullMQ", "Cloud Run", "Vertex AI", "Docker"],
-        description: `Architecting AI-powered platforms with focus on multi-agent orchestration systems and RAG (Retrieval-Augmented Generation) pipelines for intelligent context retrieval. Designing scalable backend systems using NestJS with object-oriented programming principles, leveraging Prisma ORM for distributed microservices architecture. Building multi-platform integration systems connecting email, SMS, and CRM channels with event-driven patterns for real-time data processing. Implementing Redis caching layers and session management to optimize performance and scalability. Working with Google Cloud infrastructure including Cloud Run for containerized deployments, GCS buckets for file storage, and Vertex AI for ML operations. Utilizing Docker for consistent development environments and implementing intelligent job queueing with BullMQ for workflow automation and background task processing.`,
-    },
-    {
-        id: "kyndryl",
-        name: "Kyndryl",
-        url: "https://www.kyndryl.com/in/en",
-        jobTitle: "Project Intern",
-        startDate: "2024-04",
-        endDate: "2024-07",
-        summary: "Improved Python scripts, used Azure and SQL for data collection and visualisation, wrote progress reports for project managers, and managed devices with Aternity and Jamf.",
-        stack: ["Python", "Azure", "SQL", "Jamf"],
-        description: `Proactively assisted seniors to enhance service delivery and improve Python scripts. Worked with Azure and SQL for data accumulation and visualization. Kept projects on track by supporting project managers with progress reports, docs, and more. Used analytic tools such as Aternity and Jamf to monitor and manage devices and resolve issues.`,
-    }
-
-]
+export const JOBS: JobProps[] = life.jobs;

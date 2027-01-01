@@ -1,5 +1,10 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // /projects and /projects/[slug] revalidate daily, so they read these files at runtime too.
+  outputFileTracingIncludes: {
+    "/projects": ["./content/projects/*.json"],
+    "/projects/[[]slug]": ["./content/projects/*.json"],
+  },
   // The production *.vercel.app alias serves the same pages as the real
   // domain; send it (and the bare domain's crawl budget) to one canonical host.
   async redirects() {

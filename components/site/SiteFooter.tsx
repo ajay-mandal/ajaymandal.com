@@ -8,7 +8,7 @@ export default function SiteFooter() {
       <nav aria-label="Elsewhere">
         <a href={`mailto:${AUTHOR.email}`}>email</a>
         {socialLinks.map((link) => (
-          <a key={link.id} href={link.url} rel="me noopener" target="_blank">
+          <a key={link.url} href={link.url} rel="me noopener" target="_blank">
             {link.name.toLowerCase()}
           </a>
         ))}

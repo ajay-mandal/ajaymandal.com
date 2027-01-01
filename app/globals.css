@@ -636,8 +636,11 @@ p {
 .prose p {
   margin: 0 0 20px;
 }
-.prose .block {
-  margin-bottom: 40px;
+.about-text {
+  margin-bottom: 56px;
+}
+.about-text > :is(h2, h3):not(:first-child) {
+  margin-top: 40px;
 }
 .prose ul {
   margin: 0 0 24px;
@@ -1247,4 +1250,22 @@ p {
   .article-content pre {
     font-size: 12.5px;
   }
+}
+
+/* ── Keystatic (/keystatic): full page, without the site chrome ── */
+.shell:has(> main > .cms) {
+  max-width: none;
+  padding: 0;
+}
+.shell:has(> main > .cms) > :is(.site-head, .site-foot) {
+  display: none;
+}
+.cms-markdown {
+  padding: 24px;
+}
+.cms-markdown textarea {
+  min-height: 70vh !important; /* Keystatic sizes the field inline */
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1.65;
 }

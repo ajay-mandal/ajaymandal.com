@@ -1,0 +1,61 @@
+{
+  "title": "Ajay Mandal — Software Engineer & Architect",
+  "description": "Ajay Mandal is a software engineer and architect who builds backends for AI products. Technical write-ups on backend systems, AI agents, cloud and developer tools.",
+  "keywords": [
+    "Ajay Mandal",
+    "software engineer",
+    "software architect",
+    "backend engineer",
+    "AI agents",
+    "multi-agent systems",
+    "RAG pipelines",
+    "Claude Code",
+    "TypeScript",
+    "NestJS",
+    "Next.js",
+    "Node.js",
+    "PostgreSQL",
+    "Google Cloud",
+    "system design",
+    "open source",
+    "engineering blog"
+  ],
+  "author": {
+    "jobTitle": "Software Engineer & Architect",
+    "email": "ajaymandal.work07@gmail.com",
+    "twitter": "@ajaymandal01",
+    "alumniOf": "Jain University",
+    "knowsAbout": [
+      "TypeScript",
+      "NestJS",
+      "Next.js",
+      "PostgreSQL",
+      "Redis",
+      "Google Cloud",
+      "Distributed systems",
+      "RAG pipelines",
+      "Multi-agent systems",
+      "Claude Code",
+      "Backend architecture",
+      "Event-driven architecture"
+    ]
+  },
+  "social": [
+    {
+      "name": "GitHub",
+      "url": "https://github.com/ajay-mandal"
+    },
+    {
+      "name": "X",
+      "url": "https://x.com/ajaymandal01"
+    },
+    {
+      "name": "LinkedIn",
+      "url": "https://linkedin.com/in/ajay-mandal"
+    },
+    {
+      "name": "YouTube",
+      "url": "https://youtube.com/@zexa_yt"
+    }
+  ]
+}

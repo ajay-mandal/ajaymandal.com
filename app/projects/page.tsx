@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { PROJECT, projectSummary } from "@/data/Projects";
+import { getProjects, projectSummary, type ProjectProps } from "@/data/Projects";
+import page from "@/content/projects-page.json";
 import { getLatestDownload, getMergedContributions, getRepoStats, repoSlug } from "@/lib/github";
 import { formatBlogDate } from "@/lib/blog-shared";
 import JsonLd from "@/components/global/JsonLd";
@@ -7,29 +8,26 @@ import { AUTHOR, PERSON_ID, SITE_URL, WEBSITE_ID, absoluteUrl, pageMetadata } fr
 
 const GITHUB_USER = AUTHOR.sameAs.find((u) => u.includes("github.com"))?.split("/").pop() ?? "";
 
-const PROJECTS_DESCRIPTION =
-  "Apps and open-source work by Ajay Mandal: DryMDF, an offline Markdown-to-PDF editor for macOS, plus fixes contributed upstream to open-source projects.";
-
 export const metadata = pageMetadata({
   title: "Projects",
-  description: PROJECTS_DESCRIPTION,
+  description: page.description,
   path: "/projects",
   ogSubtitle: "Apps & open-source work",
 });
 
-const projectsJsonLd = [
+const projectsJsonLd = (projects: ProjectProps[]) => [
   {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     "@id": absoluteUrl("/projects#page"),
     url: absoluteUrl("/projects"),
     name: "Projects — Ajay Mandal",
-    description: PROJECTS_DESCRIPTION,
+    description: page.description,
     isPartOf: { "@id": WEBSITE_ID },
     author: { "@id": PERSON_ID },
     mainEntity: {
       "@type": "ItemList",
-      itemListElement: PROJECT.map((project, i) => ({
+      itemListElement: projects.map((project, i) => ({
         "@type": "ListItem",
         position: i + 1,
         url: absoluteUrl(`/projects/${project.slug}`),
@@ -48,7 +46,8 @@ const projectsJsonLd = [
 ];
 
 export default async function ProjectsPage() {
-  const projects = [...PROJECT].sort((a, b) => Number(b.year) - Number(a.year));
+  const allProjects = getProjects();
+  const projects = [...allProjects].sort((a, b) => Number(b.year) - Number(a.year));
   const [stats, downloads, contributions] = await Promise.all([
     Promise.all(projects.map((p) => getRepoStats(p.github))),
     Promise.all(projects.map((p) => (p.download ? getLatestDownload(p.github, p.download.extension) : null))),
@@ -57,11 +56,9 @@ export default async function ProjectsPage() {
 
   return (
     <>
-      <JsonLd data={projectsJsonLd} />
+      <JsonLd data={projectsJsonLd(allProjects)} />
       <h1 className="page-title">Projects</h1>
-      <p className="page-lede">
-        Things I&apos;ve built and still work on. Each one is open source on GitHub.
-      </p>
+      <p className="page-lede">{page.lede}</p>
 
       <section aria-labelledby="projects-h">
         <div className="rule-label">
@@ -113,9 +110,7 @@ export default async function ProjectsPage() {
           <div className="rule-label">
             <h2 id="oss-h">Open source contributions</h2>
           </div>
-          <p className="page-lede oss-lede">
-            Fixes I&apos;ve sent upstream to tools I use. Merged pull requests, newest first.
-          </p>
+          <p className="page-lede oss-lede">{page.contributionsLede}</p>
           <ul className="oss-list">
             {contributions.map((c) => (
               <li key={c.url} className="oss-row">

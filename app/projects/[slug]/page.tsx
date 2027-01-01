@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { PROJECT, getProjectBySlug, type ProjectProps } from "@/data/Projects";
+import { getProjectBySlug, getProjects, type ProjectProps } from "@/data/Projects";
 import JsonLd from "@/components/global/JsonLd";
 import { formatBlogDate } from "@/lib/blog-shared";
 import { formatSize, getLatestDownload, getRepoStats, repoSlug, type ReleaseDownload } from "@/lib/github";
@@ -11,7 +11,7 @@ import { AUTHOR, PERSON_ID, SITE_URL, absoluteUrl, pageMetadata } from "@/lib/si
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return PROJECT.map((project) => ({ slug: project.slug }));
+  return getProjects().map((project) => ({ slug: project.slug }));
 }
 
 function projectDescription(project: ProjectProps): string {
