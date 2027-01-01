@@ -4,24 +4,19 @@ description: >-
   and job queues behind AI products. Stack, skills and current work.
 stack:
   - TypeScript
+  - Python
+  - Rust
   - Node.js
   - NestJS
-  - Hono
-  - Next.js
-  - React
-  - Python
   - FastAPI
+  - Next.js
   - PostgreSQL
   - Redis
-  - MongoDB
-  - Prisma
   - BullMQ
-  - Supabase
   - Docker
   - Kubernetes
-  - Google Cloud
   - AWS
-  - Cloudflare Workers
+  - Google Cloud
   - Claude Code
 skills:
   - Backend and API design
@@ -38,9 +33,10 @@ skills:
   - System design
 now:
   text: >-
-    Building DryMDF into a Mac app: offline Markdown editing, PDF export and
-    optional AI help. Writing up what I learn along the way.
-  updated: 2026-12-26
+    Building Gravix, a fast download manager for the Mac, in Rust. The download
+    engine works; the desktop interface is next. Writing up what I learn along
+    the way.
+  updated: 2027-01-02
 ---
 ## TL;DR
 
@@ -56,7 +52,7 @@ Most of what I write lately is about it: [hooks](/blog/claude-code-hooks-guide) 
 
 ### I build the tools I want to use
 
-[DryMDF](/projects/drymdf), an offline Markdown editor for the Mac with a live PDF preview and Mermaid diagrams, is the latest. It started as a web app and is now a desktop app you can download. Everything is on [GitHub](https://github.com/ajay-mandal).
+[DryMDF](/projects/drymdf), an offline Markdown editor for the Mac with a live PDF preview and Mermaid diagrams, started as a web app and is now a desktop app you can download. Right now I'm building [Gravix](/projects/gravix), a download manager for the Mac written in Rust. It splits each file over several connections and picks up where it stopped after a crash. Everything is on [GitHub](https://github.com/ajay-mandal).
 
 ### My capstone became a paper
 
