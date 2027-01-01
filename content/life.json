@@ -1,0 +1,91 @@
+{
+  "description": "Ajay Mandal's path so far: backend and full-stack work, a computer science degree from Jain University, and an IEEE-published paper on serverless IoT tracking.",
+  "lede": "From a school in Janakpur to backend systems for AI products. Newest first.",
+  "jobs": [
+    {
+      "name": "JUTEQ Inc",
+      "url": "https://juteq.ca/",
+      "jobTitle": "Backend Engineer",
+      "startDate": "2025-06",
+      "summary": "Multi-agent orchestration and RAG pipelines. Scalable NestJS and Prisma microservices, email, SMS and CRM integrations on event-driven patterns, Redis caching, and BullMQ job queues for background workflows.",
+      "stack": [
+        "NestJS",
+        "Prisma",
+        "Redis",
+        "BullMQ",
+        "Cloud Run",
+        "Vertex AI",
+        "Docker"
+      ],
+      "description": "Architecting AI-powered platforms with focus on multi-agent orchestration systems and RAG (Retrieval-Augmented Generation) pipelines for intelligent context retrieval. Designing scalable backend systems using NestJS with object-oriented programming principles, leveraging Prisma ORM for distributed microservices architecture. Building multi-platform integration systems connecting email, SMS, and CRM channels with event-driven patterns for real-time data processing. Implementing Redis caching layers and session management to optimize performance and scalability. Working with Google Cloud infrastructure including Cloud Run for containerized deployments, GCS buckets for file storage, and Vertex AI for ML operations. Utilizing Docker for consistent development environments and implementing intelligent job queueing with BullMQ for workflow automation and background task processing."
+    },
+    {
+      "name": "Kyndryl",
+      "url": "https://www.kyndryl.com/in/en",
+      "jobTitle": "Project Intern",
+      "startDate": "2024-04",
+      "endDate": "2024-07",
+      "summary": "Improved Python scripts, used Azure and SQL for data collection and visualisation, wrote progress reports for project managers, and managed devices with Aternity and Jamf.",
+      "stack": [
+        "Python",
+        "Azure",
+        "SQL",
+        "Jamf"
+      ],
+      "description": "Proactively assisted seniors to enhance service delivery and improve Python scripts. Worked with Azure and SQL for data accumulation and visualization. Kept projects on track by supporting project managers with progress reports, docs, and more. Used analytic tools such as Aternity and Jamf to monitor and manage devices and resolve issues."
+    }
+  ],
+  "education": [
+    {
+      "name": "Jain University",
+      "url": "https://www.jainuniversity.ac.in/",
+      "degree": "Bachelor of Technology in Computer Science and Engineering",
+      "location": "Bangalore",
+      "startDate": "Oct 2020",
+      "endDate": "June 2024",
+      "CGPA": "GPA 8.74 / 10.0",
+      "summary": "AI, IoT, cloud computing, data structures and algorithms, databases and operating systems. Capstone: an AWS serverless luggage tracking system with IoT, built to replace legacy RFID tracking.",
+      "description": "Bachelor of Engineering in Computer Science and Engineering\n\nRelevant Coursework: Artificial Intelligence, Internet of Things (IoT), Cloud Computing, Data Structures & Algorithms, Database Management Systems (DBMS), Operating Systems, Software Engineering\n\nCapstone Project: AWS Serverless Luggage Tracking System Integrating IoT – Designed a cloud-native solution replacing RFID legacy systems."
+    },
+    {
+      "name": "Kathmandu Model Higher Secondary School",
+      "url": "https://ktmmodelcollege.edu.np/",
+      "degree": "Higher Secondary, Mathematics and Physics",
+      "location": "Kathmandu",
+      "startDate": "Mar 2018",
+      "endDate": "Apr 2020",
+      "CGPA": "GPA 3.41 / 4.0",
+      "summary": "Physical sciences with a computer science focus: algorithms, logic and calculus.",
+      "description": "Higher Education in Mathematics and Physics\n\nKey Focus: Specialized in the Physical Sciences track with a concentration in Computer Science, building a foundational understanding of algorithms, logic, and calculus."
+    },
+    {
+      "name": "Mother Teresa Public School",
+      "url": "https://www.facebook.com/mtpsjanakpur",
+      "degree": "School",
+      "location": "Janakpur",
+      "startDate": "2009",
+      "endDate": "2018",
+      "CGPA": "GPA 3.70 / 4.0",
+      "summary": "Where it started: mathematics, science and English.",
+      "description": "Primary Education\n\nCompleted foundational education covering core subjects including mathematics, science, and English with a focus on academic excellence and holistic development."
+    }
+  ],
+  "publications": [
+    {
+      "name": "AWS Serverless Luggage Tracking System Integrating IoT",
+      "link": "https://ieeexplore.ieee.org/document/10730973",
+      "date": "AUG 2024",
+      "authors": [
+        "Ajay Kumar Mandal",
+        "P. Yadav",
+        "A. Maharjan",
+        "C. Rai",
+        "B. D.R"
+      ],
+      "venue": "2nd International Conference on Networking, Embedded and Wireless Systems (ICNEWS), Bangalore",
+      "doi": "10.1109/ICNEWS60873.2024.10730973",
+      "summary": "A cloud-native AWS serverless design to replace RFID-based luggage tracking.",
+      "description": "Authors: Ajay Kumar Mandal, P. Yadav, A. Maharjan, C. Rai, and B. D.R\n\nPublished in 2024 2nd International Conference on Networking, Embedded and Wireless Systems (ICNEWS), Bangalore, India, August 2024. This paper presents a cloud-native solution designed to replace legacy RFID-based luggage tracking systems with a modern AWS serverless architecture.\n\nStatus: Published in IEEE Xplore | DOI: 10.1109/ICNEWS60873.2024.10730973"
+    }
+  ]
+}

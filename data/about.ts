@@ -1,45 +1,28 @@
-/** Lists shown on /about. Edit here; the page renders them as tags. */
+import fs from "node:fs/promises";
+import path from "node:path";
+import { parseMarkdown } from "@/lib/markdown";
 
-export const STACK: string[] = [
-  "TypeScript",
-  "Node.js",
-  "NestJS",
-  "Hono",
-  "Next.js",
-  "React",
-  "Python",
-  "FastAPI",
-  "PostgreSQL",
-  "Redis",
-  "MongoDB",
-  "Prisma",
-  "BullMQ",
-  "Supabase",
-  "Docker",
-  "Kubernetes",
-  "Google Cloud",
-  "AWS",
-  "Cloudflare Workers",
-  "Claude Code",
-];
-
-export const SKILLS: string[] = [
-  "Backend and API design",
-  "Event-driven architecture",
-  "Multi-agent systems",
-  "RAG pipelines",
-  "MCP servers",
-  "LLM integration",
-  "Vector search",
-  "Job queues and retries",
-  "Query optimisation",
-  "Auth and OAuth 2.0",
-  "CI/CD",
-  "System design",
-];
-
-/** What I'm doing now. Update `updated` (YYYY-MM-DD) whenever the text changes. */
-export const NOW = {
-  text: "Building DryMDF into a Mac app: offline Markdown editing, PDF export and optional AI help. Writing up what I learn along the way.",
-  updated: "2026-12-26",
+export type About = {
+  description: string;
+  stack: string[];
+  skills: string[];
+  /** What I'm doing now. `updated` is an ISO date. */
+  now: { text: string; updated: string };
+  /** The page text, rendered from the Markdown body. */
+  html: string;
 };
+
+/** The /about page, from content/about.md. */
+export async function getAbout(): Promise<About> {
+  const raw = await fs.readFile(path.join(process.cwd(), "content", "about.md"), "utf-8");
+  const { frontmatter, htmlContent } = await parseMarkdown(raw);
+  const { description, stack = [], skills = [], now } = frontmatter;
+  return {
+    description,
+    stack,
+    skills,
+    // YAML reads an unquoted date as a Date.
+    now: { text: now.text, updated: new Date(now.updated).toISOString() },
+    html: htmlContent,
+  };
+}

@@ -1,4 +1,5 @@
 import JsonLd from "@/components/global/JsonLd";
+import home from "@/content/home.json";
 import WritingList, { type WritingItem } from "@/components/site/WritingList";
 import { getAllPosts } from "@/lib/blog";
 import { formatBlogDate, postThumbnail, readingMinutes } from "@/lib/blog-shared";
@@ -90,13 +91,8 @@ export default async function Home() {
     <>
       <JsonLd data={[...homeJsonLd, blogJsonLd]} />
       <section className="intro">
-        <h1 className="lede-title">
-          I build the backend for AI products, and write down what I learn shipping them.
-        </h1>
-        <p className="lede-body">
-          This is my technical notebook: write-ups of whatever I&apos;m learning, from backend systems
-          and AI agents to cloud infrastructure, developer tools and, lately, desktop apps.
-        </p>
+        <h1 className="lede-title">{home.headline}</h1>
+        <p className="lede-body">{home.intro}</p>
       </section>
 
       <section aria-labelledby="writing-h">

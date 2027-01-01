@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import site from "@/content/site.json";
 
 /**
  * Single source of truth for SEO: canonical origin, author identity and
@@ -12,59 +13,23 @@ export const SITE_URL = (
 
 export const SITE_NAME = "Ajay Mandal";
 
-export const SITE_TITLE = "Ajay Mandal — Software Engineer & Architect";
+// The copy below is edited in Keystatic ("Site settings") and stored in content/site.json.
+export const SITE_TITLE = site.title;
 
-export const SITE_DESCRIPTION =
-  "Ajay Mandal is a software engineer and architect who builds backends for AI products. Technical write-ups on backend systems, AI agents, cloud and developer tools.";
+export const SITE_DESCRIPTION = site.description;
 
-export const SITE_KEYWORDS = [
-  "Ajay Mandal",
-  "software engineer",
-  "software architect",
-  "backend engineer",
-  "AI agents",
-  "multi-agent systems",
-  "RAG pipelines",
-  "Claude Code",
-  "TypeScript",
-  "NestJS",
-  "Next.js",
-  "Node.js",
-  "PostgreSQL",
-  "Google Cloud",
-  "system design",
-  "open source",
-  "engineering blog",
-];
+export const SITE_KEYWORDS = site.keywords;
 
 export const AUTHOR = {
-  name: "Ajay Mandal",
+  name: SITE_NAME,
   /** The brand line: header tagline, site title, share-image subtitle, Person.jobTitle. */
-  jobTitle: "Software Engineer & Architect",
-  twitter: "@ajaymandal01",
-  email: "ajaymandal.work07@gmail.com",
+  jobTitle: site.author.jobTitle,
+  twitter: site.author.twitter,
+  email: site.author.email,
   /** Profiles Google uses to connect this site to the same person (Person.sameAs). */
-  sameAs: [
-    "https://github.com/ajay-mandal",
-    "https://linkedin.com/in/ajay-mandal",
-    "https://x.com/ajaymandal01",
-    "https://youtube.com/@zexa_yt",
-  ],
-  alumniOf: "Jain University",
-  knowsAbout: [
-    "TypeScript",
-    "NestJS",
-    "Next.js",
-    "PostgreSQL",
-    "Redis",
-    "Google Cloud",
-    "Distributed systems",
-    "RAG pipelines",
-    "Multi-agent systems",
-    "Claude Code",
-    "Backend architecture",
-    "Event-driven architecture",
-  ],
+  sameAs: site.social.map((link) => link.url),
+  alumniOf: site.author.alumniOf,
+  knowsAbout: site.author.knowsAbout,
 };
 
 export function absoluteUrl(path = "/"): string {

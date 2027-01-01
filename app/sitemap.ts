@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getAllPosts } from "@/lib/blog";
-import { PROJECT } from "@/data/Projects";
+import { getProjects } from "@/data/Projects";
 import { absoluteUrl } from "@/lib/site";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -14,7 +14,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: absoluteUrl("/about"), changeFrequency: "monthly", priority: 0.6 },
   ];
 
-  const projectRoutes: MetadataRoute.Sitemap = PROJECT.map((project) => ({
+  const projectRoutes: MetadataRoute.Sitemap = getProjects().map((project) => ({
     url: absoluteUrl(`/projects/${project.slug}`),
     changeFrequency: "monthly",
     priority: 0.7,
