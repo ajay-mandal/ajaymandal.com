@@ -76,16 +76,16 @@ export default async function ProjectsPage() {
           ].filter(Boolean);
           return (
             <article key={project.slug} className="project-card">
+              <h3 className="project-name">
+                <Link href={`/projects/${project.slug}`}>{project.name}</Link>
+                {project.platform && <span className="platform-tag mono">{project.platform}</span>}
+              </h3>
               {project.image && (
                 <Link href={`/projects/${project.slug}`} className="figure-frame project-shot" tabIndex={-1} aria-hidden="true">
                   {/* eslint-disable-next-line @next/next/no-img-element -- static image from /public */}
                   <img src={project.image} alt="" loading="lazy" />
                 </Link>
               )}
-              <h3 className="project-name">
-                <Link href={`/projects/${project.slug}`}>{project.name}</Link>
-                {project.platform && <span className="platform-tag mono">{project.platform}</span>}
-              </h3>
               <p className="project-desc">{projectSummary(project)}</p>
               <div className="project-foot">
                 <span className="mono meta">{meta.join(" · ")}</span>
