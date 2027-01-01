@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" width="900" height="480" role="img" aria-labelledby="t d">
+  <title id="t">How the segment table splits a file</title>
+  <desc id="d">One segment has bytes on disk up to its written offset, bytes being written up to its reserved offset, and unclaimed bytes up to its end. A split gives a new segment the upper half of the unclaimed bytes while the old connection keeps streaming. Repeating the split on the largest remainder gives eight ranges.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6A6170"/></marker>
+    <marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6A3D7C"/></marker>
+    <style>
+      .box{fill:#F2EDF3;stroke:#DDD3E1;stroke-width:1.5}
+      .acc{fill:#FFFFFF;stroke:#6A3D7C;stroke-width:1.75}
+      .end{fill:#FFFFFF;stroke:#B9ACBF;stroke-width:1.5}
+      .t{font:600 16px Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;fill:#1E1822}
+      .tm{font:600 15px 'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#1E1822}
+      .s{font:13px Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;fill:#6A6170}
+      .sm{font:12.5px 'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#6A6170}
+      .ln{stroke:#8A8090;stroke-width:1.75;fill:none}
+      .lp{stroke:#6A3D7C;stroke-width:1.75;fill:none;stroke-dasharray:6 5}
+      .lb{font:500 13px Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;fill:#6A6170}
+      .lbp{font:600 13px Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;fill:#6A3D7C}
+      .hd{font:600 11.5px 'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#6A6170;letter-spacing:1.5px}
+      .nt{font:14px Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;fill:#5E5563}
+      .disk{fill:#6A3D7C}.wip{fill:#D3BCDD}.free{fill:#F2EDF3}
+      .bar{fill:none;stroke:#B9ACBF;stroke-width:1.5}
+      .cut{stroke:#FFFFFF;stroke-width:3}
+    </style>
+  </defs>
+  <rect width="900" height="480" fill="#FFFFFF"/>
+
+  <text class="hd" x="60" y="44">ONE SEGMENT, ONE CONNECTION</text>
+  <rect class="free" x="60" y="60" width="780" height="44" rx="4"/>
+  <rect class="disk" x="60" y="60" width="156" height="44"/>
+  <rect class="wip" x="212" y="60" width="51" height="44"/>
+  <rect class="bar" x="60" y="60" width="780" height="44" rx="4"/>
+  <text class="sm" x="60" y="126">start</text>
+  <text class="sm" x="214" y="126" text-anchor="end">written</text>
+  <text class="sm" x="265" y="126">reserved</text>
+  <text class="sm" x="840" y="126" text-anchor="end">end</text>
+
+  <rect class="disk" x="60" y="146" width="14" height="14" rx="2"/><text class="s" x="82" y="158">on disk</text>
+  <rect class="wip" x="160" y="146" width="14" height="14" rx="2"/><text class="s" x="182" y="158">being written</text>
+  <rect class="free" x="300" y="146" width="14" height="14" rx="2" stroke="#B9ACBF"/><text class="s" x="322" y="158">unclaimed: the only part a split can take</text>
+
+  <text class="hd" x="60" y="214">AFTER A SPLIT: THE NEW SEGMENT GETS THE UPPER HALF OF THE UNCLAIMED PART</text>
+  <rect class="free" x="60" y="230" width="780" height="44" rx="4"/>
+  <rect class="disk" x="60" y="230" width="156" height="44"/>
+  <rect class="wip" x="212" y="230" width="51" height="44"/>
+  <rect class="bar" x="60" y="230" width="492" height="44" rx="4"/>
+  <rect class="acc" x="554" y="230" width="286" height="44" rx="4"/>
+  <text class="s" x="407" y="257" text-anchor="middle">segment 0 keeps its connection</text>
+  <text class="lbp" x="697" y="257" text-anchor="middle">segment 1: a new connection</text>
+  <path class="ln" d="M553 286V278"/>
+  <text class="sm" x="553" y="302" text-anchor="middle">cut = end − unclaimed / 2</text>
+
+  <text class="hd" x="60" y="362">KEEP SPLITTING THE LARGEST REMAINDER, UP TO 8 CONNECTIONS</text>
+  <rect class="free" x="60" y="378" width="780" height="44" rx="4"/>
+  <rect class="disk" x="60" y="378" width="70" height="44"/>
+  <rect class="disk" x="157" y="378" width="34" height="44"/>
+  <rect class="disk" x="255" y="378" width="26" height="44"/>
+  <rect class="disk" x="352" y="378" width="44" height="44"/>
+  <rect class="disk" x="450" y="378" width="20" height="44"/>
+  <rect class="disk" x="547" y="378" width="42" height="44"/>
+  <rect class="disk" x="645" y="378" width="24" height="44"/>
+  <rect class="disk" x="742" y="378" width="38" height="44"/>
+  <path class="cut" d="M157 378V422M255 378V422M352 378V422M450 378V422M547 378V422M645 378V422M742 378V422"/>
+  <rect class="bar" x="60" y="378" width="780" height="44" rx="4"/>
+  <text class="nt" x="60" y="452">A fast connection that finishes gets half of whatever range has the most left.</text>
+</svg>

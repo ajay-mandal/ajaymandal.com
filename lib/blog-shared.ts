@@ -16,11 +16,21 @@ export type BlogPost = {
   /** "project" | "findings" */
   category: "project" | "findings";
   tags: string[];
+  /** Series name from the frontmatter; parts are numbered by publish date. */
+  series?: string;
   published: boolean;
   published_at: string;
   created_at: string;
   updated_at: string;
 };
+
+/** URL segment of a series: "Building Gravix" → "building-gravix" (/series/<slug>). */
+export function seriesSlug(name: string): string {
+  return name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
 
 /** "17 Nov 2026". UTC so the build machine's timezone can't shift the day. */
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];

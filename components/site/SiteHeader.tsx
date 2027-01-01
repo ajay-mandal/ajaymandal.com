@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { AUTHOR } from "@/lib/site";
 
 const NAV = [
-  { href: "/", label: "writing", match: (p: string) => p === "/" || p.startsWith("/blog") },
+  { href: "/", label: "writing", match: (p: string) => p === "/" || p.startsWith("/blog") || p.startsWith("/series") },
   { href: "/projects", label: "projects", match: (p: string) => p.startsWith("/projects") },
   { href: "/life", label: "life so far", match: (p: string) => p.startsWith("/life") },
   { href: "/about", label: "about", match: (p: string) => p.startsWith("/about") },

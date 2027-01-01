@@ -266,6 +266,10 @@ export default config({
           defaultValue: "findings",
         }),
         tags: textList("Tags", "3 to 6 lowercase tags."),
+        series: fields.text({
+          label: "Series",
+          description: 'Optional, e.g. "Building Gravix". Posts with the same series are numbered by publish date and listed at /series/<name>.',
+        }),
         ogImage: fields.text({ label: "Cover image path", description: `${IMAGE_PATH_HELP} 1200×630.` }),
         description: longText("Search description", "The snippet in Google. 120 to 155 characters."),
         body: markdownBody("Post", "Markdown. Start sections with ##. Keep each paragraph on one line."),

@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { buildPost } from "./markdown";
-import type { BlogPost } from "./blog-shared";
+import { seriesSlug, type BlogPost } from "./blog-shared";
 
 // Client components import from ./blog-shared directly; this file reads the disk.
 export type { BlogPost } from "./blog-shared";
@@ -45,6 +45,31 @@ export async function getAllPosts(): Promise<BlogPost[]> {
   if (process.env.NODE_ENV === "development") return loadPosts();
   postsPromise ??= loadPosts();
   return postsPromise;
+}
+
+export type Series = {
+  name: string;
+  slug: string;
+  /** Published posts, oldest first: posts[0] is part 1. */
+  posts: BlogPost[];
+};
+
+/** Every series with at least one published post, in order of its first post. */
+export async function getAllSeries(): Promise<Series[]> {
+  const bySlug = new Map<string, Series>();
+  for (const post of [...(await getAllPosts())].reverse()) {
+    if (!post.series) continue;
+    const slug = seriesSlug(post.series);
+    const series = bySlug.get(slug) ?? { name: post.series, slug, posts: [] };
+    series.posts.push(post);
+    bySlug.set(slug, series);
+  }
+  return [...bySlug.values()];
+}
+
+/** One series by its URL slug */
+export async function getSeries(slug: string): Promise<Series | null> {
+  return (await getAllSeries()).find((series) => series.slug === slug) ?? null;
 }
 
 /** Published posts in one category, newest first */

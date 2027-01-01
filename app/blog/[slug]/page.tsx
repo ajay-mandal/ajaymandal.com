@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { getPostBySlug, getAllPosts } from "@/lib/blog";
-import { formatBlogDate, readingMinutes, wordCount } from "@/lib/blog-shared";
+import { getPostBySlug, getAllPosts, getSeries } from "@/lib/blog";
+import { formatBlogDate, readingMinutes, seriesSlug, wordCount } from "@/lib/blog-shared";
 import type { Metadata } from "next";
 import type { BlogPost } from "@/lib/blog";
 import CopyCodeButtons from "@/components/site/CopyCodeButtons";
@@ -137,13 +137,21 @@ export default async function PostPage({
   if (!post) notFound();
 
   const { newer, older } = await getAdjacentPosts(slug);
+  const series = post.series ? await getSeries(seriesSlug(post.series)) : null;
 
   return (
     <article>
       <JsonLd data={postJsonLd(post)} />
-      <Link href="/" className="back-link">
-        ← all writing
-      </Link>
+      <div className="back-row">
+        <Link href="/" className="back-link">
+          ← all writing
+        </Link>
+        {series && (
+          <Link href={`/series/${series.slug}`} className="series-tag">
+            Part {series.posts.findIndex((p) => p.slug === post.slug) + 1} of {series.name}
+          </Link>
+        )}
+      </div>
 
       <div className="post-head-meta">
         <time dateTime={post.published_at}>{formatBlogDate(post.published_at)}</time>

@@ -1,7 +1,8 @@
 import JsonLd from "@/components/global/JsonLd";
 import home from "@/content/home.json";
+import Link from "next/link";
 import WritingList, { type WritingItem } from "@/components/site/WritingList";
-import { getAllPosts } from "@/lib/blog";
+import { getAllPosts, getAllSeries } from "@/lib/blog";
 import { formatBlogDate, postThumbnail, readingMinutes } from "@/lib/blog-shared";
 import {
   AUTHOR,
@@ -55,7 +56,12 @@ function filterTags(posts: { tags: string[] }[], max = 6): string[] {
 }
 
 export default async function Home() {
-  const posts = await getAllPosts();
+  const [posts, allSeries] = await Promise.all([getAllPosts(), getAllSeries()]);
+  const seriesOf = new Map(
+    allSeries.flatMap((series) =>
+      series.posts.map((post, i) => [post.slug, { name: series.name, slug: series.slug, part: i + 1 }] as const),
+    ),
+  );
   const items: WritingItem[] = posts.map((post) => ({
     slug: post.slug,
     title: post.title,
@@ -65,6 +71,7 @@ export default async function Home() {
     minutes: readingMinutes(post.content),
     tags: post.tags,
     thumbnail: postThumbnail(post),
+    series: seriesOf.get(post.slug),
   }));
 
   const blogJsonLd = {
@@ -100,6 +107,16 @@ export default async function Home() {
           <h2 id="writing-h">Writing</h2>
           <span className="mono">{posts.length} posts</span>
         </div>
+        {allSeries.length > 0 && (
+          <p className="series-links">
+            <span>series</span>
+            {allSeries.map((series) => (
+              <Link key={series.slug} href={`/series/${series.slug}`}>
+                {series.name} <span className="mono">{series.posts.length}</span>
+              </Link>
+            ))}
+          </p>
+        )}
         <WritingList posts={items} tags={filterTags(posts)} />
       </section>
     </>

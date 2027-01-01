@@ -5,6 +5,7 @@ pubDatetime: 2026-10-03T10:00:00.000Z
 modDatetime: 2026-11-16T20:11:29.801Z
 draft: false
 category: findings
+series: "Claude"
 tags:
   - claude-code
   - claude
